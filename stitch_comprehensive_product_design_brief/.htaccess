@@ -1,0 +1,10 @@
+# Lindungi file sensitif & dotfile dari akses HTTP langsung di Apache/XAMPP
+Options -Indexes
+
+<FilesMatch "^\.(env|git|htaccess)">
+  Require all denied
+</FilesMatch>
+
+<Files ".env.example">
+  Require all denied
+</Files>

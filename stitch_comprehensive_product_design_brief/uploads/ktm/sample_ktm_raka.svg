@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380">
+  <rect width="640" height="380" rx="16" fill="#FFFFFF" stroke="#E5E0D8" stroke-width="2"/>
+  <rect width="640" height="72" rx="16" fill="#0F5132"/>
+  <rect y="56" width="640" height="16" fill="#0F5132"/>
+  <text x="28" y="44" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="20" font-weight="700">KARTU TANDA MAHASISWA · UGM YOGYAKARTA</text>
+  <rect x="28" y="96" width="120" height="150" rx="8" fill="#EFECE4" stroke="#E5E0D8"/>
+  <circle cx="88" cy="148" r="24" fill="#78716C"/>
+  <path d="M52 224 C52 194, 124 194, 124 224" fill="#78716C"/>
+  <text x="172" y="128" fill="#57534E" font-family="Arial, sans-serif" font-size="13" font-weight="600">NAMA MAHASISWA</text>
+  <text x="172" y="156" fill="#1C1917" font-family="Arial, sans-serif" font-size="22" font-weight="700">RAKA PRATAMA</text>
+  <text x="172" y="192" fill="#57534E" font-family="Arial, sans-serif" font-size="13" font-weight="600">NIM / FAKULTAS</text>
+  <text x="172" y="218" fill="#0F5132" font-family="monospace" font-size="18" font-weight="700">25/551204/TK/61802</text>
+  <text x="172" y="246" fill="#1C1917" font-family="Arial, sans-serif" font-size="15">S1 Teknik Informatika · Angkatan 2025</text>
+  <rect x="28" y="276" width="584" height="72" rx="8" fill="#F5F2EC" stroke="#E5E0D8"/>
+  <text x="44" y="306" fill="#57534E" font-family="Arial, sans-serif" font-size="12">ASAL DAERAH: KABUPATEN KAMPAR, RIAU</text>
+  <text x="44" y="330" fill="#0F5132" font-family="monospace" font-size="13" font-weight="700">NIK: 1401041205080001 · DOKUMEN TERVERIFIKASI</text>
+</svg>
