@@ -505,6 +505,91 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     </main>
 
+    <!-- Form Feedback & Pengisian Data (Netlify Forms) -->
+    <section id="feedback-section" class="max-w-7xl mx-auto px-page-margin mt-gutter-xl">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm">
+        <div class="mb-gutter-md">
+          <h2 class="text-title-lg font-bold text-light-on-surface">Form Feedback &amp; Pengisian Data</h2>
+          <p class="text-body-md text-light-on-surface-variant mt-1">
+            Silakan isi form di bawah ini. Form selalu dalam keadaan kosong dan dapat diisi ulang kapan saja.
+          </p>
+        </div>
+
+        <form id="ipry-feedback-form" name="feedback-ipry" method="POST" data-netlify="true" class="space-y-4">
+          <input type="hidden" name="form-name" value="feedback-ipry" />
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="fb-nama" class="block text-sm font-medium text-light-on-surface mb-1">Nama Lengkap</label>
+              <input id="fb-nama" name="nama" type="text" required placeholder="Masukkan nama lengkap"
+                class="w-full px-3 py-2 border border-light-outline-variant rounded-lg bg-white text-light-on-surface focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label for="fb-komisariat" class="block text-sm font-medium text-light-on-surface mb-1">Komisariat / Kampus</label>
+              <input id="fb-komisariat" name="komisariat" type="text" required placeholder="Contoh: Kab. Kampar / UGM"
+                class="w-full px-3 py-2 border border-light-outline-variant rounded-lg bg-white text-light-on-surface focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+          </div>
+
+          <div>
+            <label for="fb-pesan" class="block text-sm font-medium text-light-on-surface mb-1">Pesan / Feedback</label>
+            <textarea id="fb-pesan" name="pesan" rows="3" required placeholder="Tulis feedback, saran, atau keterangan pengisian..."
+              class="w-full px-3 py-2 border border-light-outline-variant rounded-lg bg-white text-light-on-surface focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="fb-submit-btn" type="submit"
+              class="px-5 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold transition">
+              Kirim Feedback
+            </button>
+            <button type="reset"
+              class="px-4 py-2.5 rounded-lg border border-light-outline-variant text-light-on-surface hover:bg-gray-100 font-medium transition">
+              Kosongkan Form
+            </button>
+          </div>
+
+          <div id="fb-status" class="hidden p-3 rounded-lg text-sm font-medium" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <script>
+      (function () {
+        const form = document.getElementById("ipry-feedback-form");
+        const statusEl = document.getElementById("fb-status");
+        const submitBtn = document.getElementById("fb-submit-btn");
+        if (!form || !statusEl || !submitBtn) return;
+
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Mengirim...";
+          statusEl.className = "p-3 rounded-lg text-sm font-medium bg-amber-50 text-amber-800 border border-amber-200";
+          statusEl.textContent = "Sedang mengirim feedback...";
+
+          try {
+            const formData = new FormData(form);
+            const response = await fetch("/", {
+              method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: new URLSearchParams(formData).toString(),
+            });
+
+            if (!response.ok) throw new Error("HTTP " + response.status);
+
+            statusEl.className = "p-3 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
+            statusEl.textContent = "Terima kasih! Feedback Anda berhasil dikirim. Anda dapat mengisi ulang form jika perlu.";
+            form.reset();
+          } catch (err) {
+            statusEl.className = "p-3 rounded-lg text-sm font-medium bg-red-50 text-red-800 border border-red-200";
+            statusEl.textContent = "Gagal mengirim feedback. Pastikan situs sudah di-deploy di Netlify dan coba lagi.";
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Kirim Feedback";
+          }
+        });
+      })();
+    </script>
+
     <!-- Footer -->
     <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant mt-gutter-xl">
       <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
