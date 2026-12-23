@@ -588,6 +588,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         });
       })();
+      (function () {
+        const routes = {
+          "daftar anggota via bot": "../registrasi_bertahap_mahasiswa_daftar_desktop/code.html",
+          "buka bot telegram": "../registrasi_bertahap_mahasiswa_daftar_desktop/code.html",
+          "cek status nia": "../status_kartu_anggota_digital_status_desktop/code.html",
+          "ekspor csv pengurus": "../ekspor_database_csv_export_desktop/code.html",
+          "verifikasi admin": "../antrean_detail_verifikasi_admin_desktop/code.html"
+        };
+
+        document.querySelectorAll("button, a").forEach(function (el) {
+          // Nama ikon Material Symbols ikut terbaca sebagai teks, jadi dibuang dulu.
+          const label = el.cloneNode(true);
+          label.querySelectorAll("[aria-hidden='true']").forEach(function (icon) { icon.remove(); });
+          const text = (label.textContent || "").trim().toLowerCase().replace(/\s+/g, " ");
+          if (routes[text]) {
+            el.style.cursor = "pointer";
+            el.addEventListener("click", function (e) {
+              e.preventDefault();
+              window.location.href = routes[text];
+            });
+          } else if (text === "ringkasan") {
+            el.style.cursor = "pointer";
+            el.addEventListener("click", function (e) {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+          } else if (text === "12 komisariat" || text === "sebaran kampus") {
+            el.style.cursor = "pointer";
+            el.addEventListener("click", function (e) {
+              e.preventDefault();
+              const target = document.getElementById("feedback-section") || document.querySelector("table");
+              if (target) target.scrollIntoView({ behavior: "smooth" });
+            });
+          }
+        });
+      })();
     </script>
 
     <!-- Footer -->
